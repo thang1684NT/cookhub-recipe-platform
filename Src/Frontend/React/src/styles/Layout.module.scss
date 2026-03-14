@@ -1,0 +1,53 @@
+.dashboardLayout {
+    display: flex;
+    min-height: 100vh;
+    background: #f9f9f7;
+}
+
+.mainArea {
+    flex: 1;
+    margin-left: 260px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 72px;
+    transition: margin-left 0.3s ease;
+
+    &.sidebarCollapsed {
+        margin-left: 80px;
+    }
+}
+
+.content {
+    flex: 1;
+    padding: 2rem;
+    background: transparent; // Đảm bảo không có background, để .page tự quản lý background
+}
+
+@media (max-width: 768px) {
+    .mainArea {
+        margin-left: 260px;
+    }
+
+    .mainArea.sidebarCollapsed {
+        margin-left: 80px;
+    }
+
+    .content {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .mainArea {
+        margin-left: 0;
+    }
+
+    .mainArea.sidebarCollapsed {
+        margin-left: 0;
+    }
+
+    .content {
+        padding: 1.5rem 1rem;
+    }
+}

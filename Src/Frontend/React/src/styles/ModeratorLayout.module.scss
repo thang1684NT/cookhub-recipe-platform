@@ -1,0 +1,168 @@
+/* ============================= */
+/*      SIDEBAR WHITE THEME      */
+/* ============================= */
+
+/*.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    position: fixed;
+    left: 0;
+    top: 0;
+}*/
+
+.logo {
+    padding: 0 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.logo span {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.logo small {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px;
+    gap: 4px;
+    margin-top: 10px;
+}
+
+.menuItem {
+    border: none;
+    background: transparent;
+    padding: 12px 14px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: #555;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.menuItem i {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+    color: inherit;
+}
+
+.menuItem:hover {
+    background: #f5f5f5;
+    color: #222;
+}
+
+.active {
+    background: #FEF3F0;
+    color: #C43B15;
+    font-weight: 600;
+    border-left-color: #C43B15;
+
+    i {
+        color: #C43B15;
+    }
+}
+
+.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.bottomArea {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C43B15, #E85D2F);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.name {
+    font-weight: 600;
+    color: #222;
+}
+
+.role {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.logoutButton {
+    margin-top: 16px;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logoutButton:hover {
+    background: #f5f5f5;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.content {
+    flex: 1;
+    padding: 32px;
+    margin-left: 260px;        /* ⭐ BẮT BUỘC — để content né sidebar */
+    background: #f8fafc;
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+

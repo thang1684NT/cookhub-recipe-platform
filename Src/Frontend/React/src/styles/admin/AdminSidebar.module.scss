@@ -1,0 +1,664 @@
+/* Sidebar Module - SCSS with proper CSS Modules support */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.sidebar {
+    width: 260px;
+    height: calc(100vh - 72px);
+    background-color: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: fixed;
+    left: 0;
+    top: 72px;
+    overflow-y: auto;
+    z-index: 1000;
+
+    /* Converted nested selectors to proper CSS Modules syntax */
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 3px;
+
+        &:hover {
+            background: #C43B15;
+        }
+    }
+}
+
+.sidebarHeader {
+    padding: 0px 20px 0px;
+    border-bottom: 1px solid #e5e5e5;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1;
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+
+    &:hover {
+        color: #E85D2F; /* Brighter orange on hover */
+    }
+}
+
+.logoIcon {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #E85D2F 0%, #C43B15 100%); /* Inverted gradient for more vibrant look */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+    line-height: 1;
+    padding: 0;
+    margin-bottom: 4px;
+    box-shadow: 0 2px 4px rgba(232, 93, 47, 0.3); /* Added subtle shadow for depth */
+}
+
+.navMenu {
+    flex: 1;
+    padding: 10px 0;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 3px;
+
+        &:hover {
+            background: #C43B15;
+        }
+    }
+}
+
+.navSection {
+    margin-bottom: 10px;
+}
+
+.navSectionTitle {
+    padding: 0 20px;
+    font-size: 12px;
+    font-weight: 500; /* Reduced from 800 to 500 for a lighter weight */
+    color: #E85D2F; /* Brighter orange color */
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 15px 0 8px 0;
+    position: relative;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: -4px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(232, 93, 47, 0.3), transparent);
+    }
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #4a4a4a; /* Darker text for better readability */
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    margin: 0 10px;
+    border-radius: 0 6px 6px 0;
+
+    &:hover {
+        background-color: #FFF5F2; /* Lighter orange background on hover */
+        color: #E85D2F; /* Brighter orange text on hover */
+        border-left-color: #E85D2F;
+    }
+
+    &.active {
+        background-color: #FFF0EB; /* Slightly darker orange background for active state */
+        color: #E04B1A; /* Even brighter orange for active items */
+        border-left-color: #E04B1A;
+        font-weight: 600;
+    }
+}
+
+.notificationCount {
+    background: #dc3545;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    line-height: 1;
+}
+
+.navIcon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.sidebarFooter {
+    padding: 8px 20px;
+    border-top: 1px solid #e5e5e5;
+    margin-top: auto;
+}
+
+.userProfile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: #f5f5f5;
+    }
+
+    &:hover .userMenuIcon {
+        color: #C43B15;
+    }
+}
+
+.userAvatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+    overflow: hidden; // Quan trọng để ảnh không tràn ra ngoài
+    position: relative;
+
+    // Style cho img tag
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
+.userInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.userName {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+.userUsername {
+    font-size: 11px;
+    color: #999;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.1;
+}
+
+.userMenuIcon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.userMenuDropdown {
+    position: absolute;
+    bottom: 70px;
+    left: 20px;
+    right: 20px;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.menuItem {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: #f5f5f5;
+    }
+
+    & i {
+        width: 20px;
+        text-align: center;
+    }
+}
+
+.logoutItem {
+    color: #b91c1c;
+
+    &:hover {
+        background-color: #fef2f2;
+        color: #7f1d1d;
+    }
+}
+
+.mainContent {
+    margin-left: 260px;
+    flex: 1;
+    min-height: 100vh;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 240px;
+        height: calc(100vh - 72px);
+        top: 72px;
+    }
+
+    .mainContent {
+        margin-left: 240px;
+    }
+}
+
+@media (max-width: 640px) {
+    .sidebar {
+        width: 80px;
+        height: calc(100vh - 64px);
+        top: 64px;
+    }
+
+    .mainContent {
+        margin-left: 80px;
+    }
+
+    .logo span,
+    .navItem span,
+    .userInfo {
+        display: none;
+    }
+
+    .navItem {
+        justify-content: center;
+    }
+}
+
+
+// Thêm vào cuối file AdminSidebar.module.scss
+
+.sidebarFooter {
+    padding: 8px 20px;
+    border-top: 1px solid #e5e5e5;
+    margin-top: auto;
+}
+
+.logoutBtn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    width: 100%; // Full width như các navItem khác
+    color: #b91c1c; // Màu đỏ cho logout
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    margin: 0 10px;
+    border-radius: 0 6px 6px 0;
+    text-align: left;
+
+    &:hover {
+        background-color: #fef2f2; // Light red background on hover
+        color: #7f1d1d; // Darker red text on hover
+        border-left-color: #b91c1c;
+    }
+
+    i {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+    }
+
+    span {
+        flex: 1;
+        font-weight: 500;
+    }
+}
+
+// Responsive cho mobile
+@media (max-width: 640px) {
+    .logoutBtn {
+        justify-content: center;
+        
+        span {
+            display: none; // Ẩn text trên mobile, chỉ hiện icon
+        }
+    }
+}    
+
+
+/* AdminSidebar.module.scss - HOÀN CHỈNH */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.sidebar {
+    width: 260px;
+    height: calc(100vh - 72px);
+    background-color: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: fixed;
+    left: 0;
+    top: 72px;
+    overflow-y: auto;
+    z-index: 1000;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 3px;
+
+        &:hover {
+            background: #C43B15;
+        }
+    }
+}
+
+/* HEADER */
+.sidebarHeader {
+    padding: 0px 20px;
+    border-bottom: 1px solid #e5e5e5;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1;
+    width: 100%;
+
+    &:hover {
+        color: #E85D2F;
+    }
+}
+
+.logoIcon {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #E85D2F 0%, #C43B15 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(232, 93, 47, 0.3);
+}
+
+/* NAV MENU */
+.navMenu {
+    flex: 1;
+    padding: 10px 0;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 3px;
+
+        &:hover {
+            background: #C43B15;
+        }
+    }
+}
+
+.navSection {
+    margin-bottom: 10px;
+}
+
+.navSectionTitle {
+    padding: 0 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #E85D2F;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 15px 0 8px 0;
+    position: relative;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: -4px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(232, 93, 47, 0.3), transparent);
+    }
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #4a4a4a;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    margin: 0 10px;
+    border-radius: 0 6px 6px 0;
+
+    &:hover {
+        background-color: #FFF5F2;
+        color: #E85D2F;
+        border-left-color: #E85D2F;
+    }
+
+    &.active {
+        background-color: #FFF0EB;
+        color: #E04B1A;
+        border-left-color: #E04B1A;
+        font-weight: 600;
+    }
+}
+
+.navIcon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* FOOTER - NÚT LOGOUT */
+.sidebarFooter {
+    padding: 8px 20px;
+    border-top: 1px solid #e5e5e5;
+    margin-top: auto;
+}
+
+.logoutBtn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    width: 100%;
+    color: #b91c1c;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    margin: 0 10px;
+    border-radius: 0 6px 6px 0;
+    text-align: left;
+
+    &:hover {
+        background-color: #fef2f2;
+        color: #7f1d1d;
+        border-left-color: #b91c1c;
+    }
+
+    i {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+    }
+
+    span {
+        flex: 1;
+        font-weight: 500;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 240px;
+    }
+}
+
+@media (max-width: 640px) {
+    .sidebar {
+        width: 80px;
+        height: calc(100vh - 64px);
+        top: 64px;
+    }
+
+    .logo span,
+    .navItem span,
+    .logoutBtn span {
+        display: none;
+    }
+
+    .navItem,
+    .logoutBtn {
+        justify-content: center;
+    }
+
+    .navSectionTitle {
+        font-size: 10px;
+        padding: 0 10px;
+        
+        &::after {
+            left: 10px;
+            right: 10px;
+        }
+    }
+}

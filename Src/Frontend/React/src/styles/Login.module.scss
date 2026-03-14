@@ -1,0 +1,529 @@
+.loginContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.leftSection {
+    flex: 1;
+    background: linear-gradient(135deg, #C43B15 0%, #C43B15 100%);
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+
+    h2 {
+        font-size: 28px;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+        opacity: 0.95;
+        margin-bottom: 30px;
+    }
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.logoIcon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+    width: 100%;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.featureIcon {
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.rightSection {
+    flex: 1;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+
+.formHeader {
+    margin-bottom: 30px;
+
+    h1 {
+        font-size: 28px;
+        color: #2c3e50;
+        margin-bottom: 8px;
+    }
+
+    p {
+        color: #7f8c8d;
+        font-size: 14px;
+    }
+}
+
+.formGroup {
+    margin-bottom: 16px;
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #2c3e50;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    input[type="email"],
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #ecf0f1;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        font-family: inherit;
+        background: white;
+
+        &:focus {
+            outline: none;
+            border-color: #C43B15;
+            box-shadow: 0 0 0 3px rgba(196, 59, 21, 0.1);
+        }
+
+        &::placeholder {
+            color: #bdc3c7;
+        }
+
+        &:disabled {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+        }
+    }
+
+    select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f8c8d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 20px;
+        padding-right: 40px;
+    }
+
+    textarea {
+        min-height: 80px;
+        resize: vertical;
+    }
+}
+
+.formOptions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.forgotPassword {
+    color: #C43B15;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: #CA4E2C;
+        text-decoration: underline;
+    }
+}
+
+.loginBtn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #C43B15 0%, #C43B15 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(196, 59, 21, 0.3);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    color: #bdc3c7;
+    font-size: 14px;
+
+    &::before,
+    &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #ecf0f1;
+    }
+
+    span {
+        padding: 0 20px;
+    }
+}
+
+.socialLogin {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.socialBtn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ecf0f1;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover:not(:disabled) {
+        border-color: #C43B15;
+        background: #fff5f0;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    &.google {
+        color: red;
+    }
+
+    &.facebook {
+        color: #1877F2;
+    }
+
+    &.github {
+        color: #333;
+    }
+
+    svg {
+        fill: currentColor;
+    }
+}
+
+.signupLink {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 14px;
+
+    a {
+        color: #C43B15;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: #CA4E2C;
+        }
+    }
+}
+
+.errorMessage {
+    color: #e74c3c;
+    font-size: 13px;
+    margin-top: 5px;
+    display: none;
+
+    &.show {
+        display: block;
+    }
+}
+
+.alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: none;
+    animation: slideIn 0.3s ease;
+
+    &.show {
+        display: block;
+    }
+
+    &.alertError {
+        background-color: #fee;
+        color: #c33;
+        border: 1px solid #fcc;
+    }
+
+    &.alertSuccess {
+        background-color: #efe;
+        color: #3c3;
+        border: 1px solid #cfc;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        max-height: 95vh;
+    }
+
+    .leftSection {
+        padding: 30px 20px;
+        min-height: 250px;
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+    }
+
+    .rightSection {
+        padding: 30px 20px;
+        max-height: 70vh;
+    }
+
+    .formHeader h1 {
+        font-size: 22px;
+    }
+
+    .features {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        border-radius: 15px;
+        max-height: 98vh;
+    }
+
+    .leftSection,
+    .rightSection {
+        padding: 20px 15px;
+    }
+
+    .rightSection {
+        max-height: 75vh;
+    }
+
+    .formHeader h1 {
+        font-size: 18px;
+        margin-bottom: 5px;
+    }
+
+    .logo {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    .logoIcon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 15px;
+    }
+
+    .leftSection {
+        h2 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+    }
+
+    .formGroup {
+        margin-bottom: 12px;
+    }
+
+    .socialLogin {
+        gap: 8px;
+    }
+}
+
+// Additional styles for Register page
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.passwordRule {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.error {
+    border-color: #dc3545 !important;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.otpInputs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px 0;
+
+    .otpInput {
+        width: 50px;
+        height: 60px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 600;
+        border: 2px solid #ecf0f1;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+
+        &:focus {
+            outline: none;
+            border-color: #C43B15;
+            box-shadow: 0 0 0 3px rgba(196, 59, 21, 0.1);
+        }
+    }
+}
+
+.resendOtp {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #7f8c8d;
+    text-align: center;
+
+    button {
+        background: none;
+        border: none;
+        color: #C43B15;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: underline;
+        padding: 0;
+
+        &:disabled {
+            color: #999;
+            cursor: not-allowed;
+            text-decoration: none;
+        }
+    }
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

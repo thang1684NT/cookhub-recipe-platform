@@ -1,0 +1,389 @@
+// Notification Dropdown Styles
+.notificationDropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 380px;
+  max-height: 500px;
+  background: white !important;
+  background-color: white !important;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  z-index: 1000;
+  animation: slideDown 0.3s ease-out;
+  margin-top: 8px;
+  color-scheme: light;
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.dropdownHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  color: white;
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .headerActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .markAllReadBtn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  .deleteAllBtn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: rgba(255, 77, 77, 0.3);
+      border-color: rgba(255, 77, 77, 0.5);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    i {
+      font-size: 12px;
+    }
+  }
+
+  .closeBtn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.dropdownContent {
+  max-height: 400px;
+  overflow-y: auto;
+  background: white !important;
+  background-color: white !important;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #666 !important;
+  background: white !important;
+  background-color: white !important;
+
+  i {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #ff6b35;
+  }
+
+  &::after {
+    content: '';
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, #ff6b35, #f7931e);
+    border-radius: 1px;
+    animation: loadingPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes loadingPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #999 !important;
+  background: white !important;
+  background-color: white !important;
+
+  i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+  .notificationList {
+    .notificationItem {
+      display: flex;
+      align-items: flex-start;
+      padding: 16px 20px;
+      border-bottom: 1px solid #f8f9fa;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      background: white !important;
+      background-color: white !important;
+
+      &:hover {
+        background: #f8f9fa !important;
+        background-color: #f8f9fa !important;
+        transform: translateX(2px);
+      }
+
+      &.unread {
+        background: white !important;
+        background-color: white !important;
+        border-left: 3px solid #ff6b35;
+        
+        .notificationMessage {
+          font-weight: 600;
+          color: #2d3748 !important;
+        }
+      }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .notificationIcon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+  }
+
+  .notificationContent {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .notificationMessage {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #4a5568 !important;
+    word-wrap: break-word;
+  }
+
+  .notificationTime {
+    font-size: 12px;
+    color: #a0aec0 !important;
+    font-weight: 500;
+  }
+
+  .unreadDot {
+    position: absolute;
+    top: 20px;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    background: #ff6b35;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgba(255, 107, 53, 0.1);
+    }
+    100% {
+      box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+    }
+  }
+}
+
+.dropdownFooter {
+  padding: 12px 20px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa !important;
+  background-color: #fafafa !important;
+
+  .deleteReadBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: white !important;
+    background-color: white !important;
+    color: #e53e3e !important;
+    border: 1px solid #feb2b2;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: #fff5f5 !important;
+      background-color: #fff5f5 !important;
+      border-color: #fc8181;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    i {
+      font-size: 14px;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 480px) {
+  .notificationDropdown {
+    width: 320px;
+    right: -20px;
+  }
+
+  .dropdownHeader {
+    padding: 12px 16px;
+
+    h3 {
+      font-size: 16px;
+    }
+
+    .markAllReadBtn {
+      font-size: 11px;
+      padding: 5px 10px;
+    }
+
+    .deleteAllBtn {
+      font-size: 11px;
+      padding: 5px 8px;
+    }
+  }
+
+  .notificationList {
+    .notificationItem {
+      padding: 12px 16px;
+    }
+
+    .notificationIcon {
+      width: 36px;
+      height: 36px;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+
+    .notificationMessage {
+      font-size: 13px;
+    }
+
+    .notificationTime {
+      font-size: 11px;
+    }
+  }
+
+  .dropdownFooter {
+    padding: 10px 16px;
+
+    .deleteReadBtn {
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+  }
+}
+

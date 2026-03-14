@@ -1,0 +1,165 @@
+// RecipesTab.module.scss
+
+.recipesTab {
+    background: white;
+    border-radius: 0 0 12px 12px;
+    padding: 1.5rem;
+    min-height: 400px;
+}
+
+.filterBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--neutral-200, #e5e5e5);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.resultsCount {
+    font-size: 0.95rem;
+    color: var(--neutral-600, #666);
+
+    strong {
+        color: var(--neutral-900, #1a1a1a);
+        font-weight: 700;
+    }
+}
+
+.btnRefresh {
+    padding: 0.5rem 1rem;
+    background: var(--neutral-100, #f5f5f5);
+    border: 1px solid var(--neutral-300, #d4d4d4);
+    border-radius: 8px;
+    color: var(--neutral-700, #4a4a4a);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+
+    &:hover {
+        background: var(--neutral-200, #e5e5e5);
+        border-color: var(--neutral-400, #9ca3af);
+    }
+
+    i {
+        font-size: 0.85rem;
+    }
+}
+
+.recipeGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.loading {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--neutral-600, #666);
+    font-size: 1.1rem;
+
+    i {
+        margin-right: 0.5rem;
+        color: #C43B15;
+    }
+}
+
+.emptyState {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--neutral-600, #666);
+
+    i {
+        font-size: 4rem;
+        color: var(--neutral-400, #9ca3af);
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+        color: var(--neutral-900, #1a1a1a);
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+.btnCreate {
+    padding: 0.875rem 1.5rem;
+    background: #C43B15;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+
+    &:hover {
+        background: #a02f0f;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(196, 59, 21, 0.3);
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .recipesTab {
+        padding: 1rem;
+    }
+
+    .recipeGrid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .filterBar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btnRefresh {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.filterGroup {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filterBtn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #d4d4d4;
+    background: white;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filterBtn:hover {
+    border-color: #C43B15;
+    color: #C43B15;
+}
+
+.filterBtn.active {
+    background: #C43B15;
+    color: white;
+    border-color: #C43B15;
+}

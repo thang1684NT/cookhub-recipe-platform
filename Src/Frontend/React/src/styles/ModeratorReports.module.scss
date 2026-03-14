@@ -1,0 +1,351 @@
+.page {
+    padding: 0;
+    color: #1f1f1f;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.header {
+    margin-bottom: 8px;
+    
+    h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        i {
+            font-size: 24px;
+            color: #C43B15;
+        }
+    }
+    
+    p {
+        font-size: 16px;
+        color: #64748b;
+        margin: 0;
+    }
+}
+
+.filterBox {
+    display: flex;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+
+    .filterItem {
+        flex: 1;
+        min-width: 200px;
+        padding: 10px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 14px;
+        transition: border-color 0.2s;
+
+        &:focus {
+            outline: none;
+            border-color: #C43B15;
+        }
+    }
+
+    select.filterItem {
+        background: #fff;
+        cursor: pointer;
+    }
+}
+
+.tableWrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+
+        th, td {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 14px;
+        }
+
+        td {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+    }
+}
+
+.subjectCell {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.reasonCell {
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &.orange {
+        background: rgba(249, 115, 22, 0.15);
+        color: #c2410c;
+    }
+
+    &.blue {
+        background: rgba(59, 130, 246, 0.15);
+        color: #1e40af;
+    }
+
+    &.yellow {
+        background: rgba(250, 204, 21, 0.2);
+        color: #b45309;
+    }
+
+    &.lightBlue {
+        background: rgba(147, 197, 253, 0.2);
+        color: #1e40af;
+    }
+
+    &.lightGreen {
+        background: rgba(134, 239, 172, 0.2);
+        color: #166534;
+    }
+
+    &.red {
+        background: rgba(239, 68, 68, 0.15);
+        color: #b91c1c;
+    }
+}
+
+.actionButtons {
+    display: flex;
+    gap: 8px;
+}
+
+.viewBtn,
+.approveBtn,
+.rejectBtn,
+.reviewBtn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+
+    i {
+        font-size: 10px;
+    }
+}
+
+.viewBtn {
+    background: #f1f5f9;
+    color: #475569;
+
+    &:hover {
+        background: #e2e8f0;
+    }
+}
+
+.approveBtn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+
+    &:hover {
+        opacity: 0.9;
+    }
+    
+    &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+}
+
+.rejectBtn {
+    background: #fee2e2;
+    color: #b91c1c;
+
+    &:hover {
+        background: #fecaca;
+    }
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.pageButton {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+
+    &:hover {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+    }
+}
+
+.activePage {
+    background: #C43B15;
+    color: #fff;
+    border-color: #C43B15;
+}
+
+.loading,
+.noData {
+    text-align: center;
+    padding: 24px;
+    color: #64748b;
+}
+
+.noData {
+    color: #94a3b8;
+}
+
+// Modal Styles
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modalContent {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.modalClose {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #64748b;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background: #f1f5f9;
+        color: #475569;
+    }
+}
+
+.modalTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    i {
+        color: #C43B15;
+    }
+}
+
+.modalBody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detailRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    strong {
+        font-weight: 600;
+        color: #374151;
+        min-width: 120px;
+    }
+
+    span {
+        color: #6b7280;
+        text-align: right;
+        flex: 1;
+    }
+}
+
+.modalActions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}

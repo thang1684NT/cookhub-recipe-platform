@@ -1,0 +1,398 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+
+    h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 8px 0;
+    }
+
+    p {
+        font-size: 16px;
+        color: #64748b;
+        margin: 0;
+    }
+}
+
+.filterBar {
+    display: flex;
+    gap: 16px;
+    background: #fff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+}
+
+.filterGroup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #1e293b;
+        white-space: nowrap;
+    }
+}
+
+.filterSelect {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    font-size: 14px;
+    color: #1e293b;
+    cursor: pointer;
+    min-width: 150px;
+    transition: border-color 0.2s;
+
+    &:focus {
+        outline: none;
+        border-color: #C43B15;
+    }
+}
+
+.recipeGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+.recipeCard {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.recipeThumbnail {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #f1f5f9;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.recipeCardContent {
+    padding: 20px;
+}
+
+.recipeCardTitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 12px 0;
+}
+
+.recipeCardDescription {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.recipeMetadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #64748b;
+
+    i {
+        font-size: 14px;
+        color: #94a3b8;
+    }
+}
+
+.recipeCardActions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.viewBtn,
+.approveBtn,
+.rejectBtn {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+
+    i {
+        font-size: 12px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.viewBtn {
+    background: #f1f5f9;
+    color: #475569;
+
+    &:hover {
+        background: #e2e8f0;
+    }
+}
+
+.approveBtn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+
+    &:hover {
+        opacity: 0.9;
+    }
+}
+
+.rejectBtn {
+    background: #fee2e2;
+    color: #b91c1c;
+
+    &:hover {
+        background: #fecaca;
+    }
+}
+
+.recipeCell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.recipeCell img {
+    width: 72px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.recipeTitle {
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.badge.pending {
+    background: rgba(250, 204, 21, 0.2);
+    color: #b45309;
+}
+
+.badge.approved {
+    background: rgba(34, 197, 94, 0.15);
+    color: #15803d;
+}
+
+.badge.rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+}
+
+.badge.reported {
+    background: rgba(239, 68, 68, 0.2);
+    color: #991b1b;
+}
+
+.authorCell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.avatarPlaceholder {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.linkButton {
+    border: none;
+    background: none;
+    color: #2563eb;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pageButton {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+}
+
+.activePage {
+    background: #0f172a;
+    color: #fff;
+}
+
+.drawerBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.drawer {
+    width: min(900px, 90vw);
+    max-height: 90vh;
+    background: #fff;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.drawerHeader {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.drawerContent {
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.drawerImage {
+    width: 100%;
+    border-radius: 16px;
+    height: 240px;
+    object-fit: cover;
+}
+
+.metaGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.drawerActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.secondaryBtn {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 16px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.actionGroup {
+    display: flex;
+    gap: 12px;
+}
+
+.approveBtn,
+.rejectBtn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.approveBtn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+}
+
+.rejectBtn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.closeButton {
+    border: none;
+    background: transparent;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.state {
+    border: 1px dashed #e2e8f0;
+    padding: 32px;
+    border-radius: 16px;
+    text-align: center;
+    color: #475569;
+}

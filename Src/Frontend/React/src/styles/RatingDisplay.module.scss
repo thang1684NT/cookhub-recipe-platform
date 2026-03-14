@@ -1,0 +1,146 @@
+.ratingContainer {
+    display: flex;
+    gap: 24px; // Giảm gap từ 32px xuống 24px
+    padding: 20px;
+    background-color: white; // Đổi từ #f9f9f9 thành white
+    border-radius: 8px;
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+}
+
+/* Left Side: Overall Rating */
+.overallRating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px; // Giảm từ 180px xuống 150px
+    flex-shrink: 0;
+    padding: 16px; // Giảm padding từ 20px xuống 16px
+    background-color: white;
+    border-radius: 8px;
+}
+
+.scoreDisplay {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 12px;
+}
+
+.score {
+    font-size: 64px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1;
+}
+
+.maxScore {
+    font-size: 28px;
+    font-weight: 400;
+    color: #888;
+    margin-left: 4px;
+}
+
+.starsDisplay {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.starFilled {
+    color: #FDB022;
+    font-size: 32px;
+}
+
+.starEmpty {
+    color: #D0D0D0;
+    font-size: 32px;
+}
+
+.ratingsCount {
+    font-size: 14px;
+    color: #666;
+    font-weight: 400;
+}
+
+/* Right Side: Distribution */
+.distributionContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.distributionRow {
+    display: flex;
+    align-items: center;
+    gap: 12px; // Giảm từ 16px xuống 12px
+}
+
+.starLabel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 35px; // Giảm từ 45px xuống 35px
+}
+
+.starIcon {
+    color: #888;
+    font-size: 16px; // Giảm từ 18px xuống 16px
+}
+
+.starNumber {
+    font-size: 15px; // Giảm từ 16px xuống 15px
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.barContainer {
+    flex: 6; // Tăng từ 4 lên 6 để chiếm CỰC NHIỀU space
+    height: 12px;
+    background-color: #E8E8E8;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.3s ease;
+    min-width: 8px; // Minimum width để thấy bar khi có ít vote
+}
+
+.voteCount {
+    min-width: 55px; // Giảm từ 60px xuống 55px
+    text-align: right;
+    font-size: 13px; // Giảm từ 14px xuống 13px
+    flex-shrink: 0;
+}
+
+.count {
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.votesLabel {
+    font-weight: 400;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ratingContainer {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .overallRating {
+        width: 100%;
+    }
+
+    .distributionContainer {
+        width: 100%;
+    }
+}

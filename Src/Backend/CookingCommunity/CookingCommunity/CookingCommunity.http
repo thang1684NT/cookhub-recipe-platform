@@ -1,0 +1,6 @@
+@CookingCommunity_HostAddress = http://localhost:5057
+
+GET {{CookingCommunity_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

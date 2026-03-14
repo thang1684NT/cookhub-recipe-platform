@@ -1,0 +1,439 @@
+.profilePage {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 32px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fff7ed 0%, #fefefe 30%, #fdf2f8 100%);
+    margin: -2rem;
+    padding: calc(1.25rem + 2rem) 2rem calc(3.5rem + 2rem);
+}
+
+.profileHeader {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #ececec;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cover {
+    height: 180px;
+    background: linear-gradient(135deg, #f97316 0%, #fb7185 100%);
+    border-radius: 12px;
+    margin: -24px -24px 24px;
+}
+
+.avatarSection {
+    display: flex;
+    gap: 24px;
+    align-items: flex-end;
+    margin-top: -80px;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fb7185 0%, #ec4899 100%);
+    border: 6px solid #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 700;
+    color: #fff;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profileInfo {
+    flex: 1;
+    padding-bottom: 12px;
+}
+
+.headingRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.profileName {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.profileUsername {
+    font-size: 1rem;
+    color: #64748b;
+    margin: 2px 0 12px;
+}
+
+.bio {
+    font-size: 1rem;
+    color: #475569;
+    margin: 12px 0 20px;
+    max-width: 720px;
+}
+
+.levelBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.levelBadge.level-new {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.levelBadge.level-verified {
+    background: rgba(8, 145, 178, 0.15);
+    color: #0f9684;
+}
+
+.levelBadge.level-trusted {
+    background: rgba(34, 197, 94, 0.15);
+    color: #059669;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 16px;
+}
+
+.statCard {
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 16px;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.statValue {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.statLabel {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.actionRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.primaryButton,
+.secondaryButton {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primaryButton {
+    background: linear-gradient(135deg, #f97316 0%, #fb7185 100%);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(251, 113, 133, 0.2);
+}
+
+.primaryButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.secondaryButton {
+    background: transparent;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabButton {
+    background: none;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tabButtonActive {
+    color: #0f172a;
+    border-bottom-color: #fb7185;
+}
+
+.tabContent {
+    background: #fff;
+    border: 1px solid #ececec;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.filterBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.select,
+.searchInput {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    min-width: 180px;
+    font-size: 0.95rem;
+}
+
+.recipesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.recipeCard {
+    border: 1px solid #f1f5f9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recipeCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.recipeImageWrapper {
+    position: relative;
+    height: 180px;
+}
+
+.recipeImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.difficultyBadge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(15, 23, 42, 0.7);
+    color: #fff;
+}
+
+.recipeBody {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.recipeTitle {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.recipeMeta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.chipGroup {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.cardFooter {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.statLine {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.statusBadge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.statusApproved {
+    background: rgba(34, 197, 94, 0.15);
+    color: #16a34a;
+}
+
+.statusPending {
+    background: rgba(251, 191, 36, 0.15);
+    color: #b45309;
+}
+
+.statusRejected {
+    background: rgba(248, 113, 113, 0.15);
+    color: #dc2626;
+}
+
+.statusDraft {
+    background: rgba(148, 163, 184, 0.15);
+    color: #475569;
+}
+
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.pageButton {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.pageButtonActive {
+    background: #0f172a;
+    color: #fff;
+}
+
+.loadingState,
+.errorState,
+.emptyState {
+    border: 1px dashed #e2e8f0;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    color: #475569;
+}
+
+.errorState {
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #dc2626;
+}
+
+.emptyStateTitle {
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.activityList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.activityItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+}
+
+.activityIcon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f97316;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .avatarSection {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .profileInfo {
+        padding-bottom: 0;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(130px, 1fr));
+    }
+
+    .filterBar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

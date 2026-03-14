@@ -1,0 +1,261 @@
+// ProfileHeader.module.scss
+
+.profileHeader {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--neutral-200, #e5e5e5);
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.profileAvatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C43B15 0%, #E85D2F 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(196, 59, 21, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
+.profileInfo {
+    flex: 1;
+}
+
+.profileName {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--neutral-900, #1a1a1a);
+    margin-bottom: 0.25rem;
+}
+
+.profileUsername {
+    font-size: 1rem;
+    color: var(--neutral-600, #666);
+    margin-bottom: 0.75rem;
+}
+
+.profileBio {
+    color: var(--neutral-700, #4a4a4a);
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+.profileStats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: var(--neutral-100, #f5f5f5);
+        transform: translateY(-2px);
+    }
+}
+
+.statValue {
+    font-weight: 700;
+    color: var(--neutral-900, #1a1a1a);
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.statLabel {
+    color: var(--neutral-600, #666);
+    font-size: 0.875rem;
+}
+
+.profileActions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.trustBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #22C55E;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    &.levelNew {
+        background: #6B7280;
+    }
+
+    &.levelBronze {
+        background: #CD7F32;
+    }
+
+    &.levelSilver {
+        background: #C0C0C0;
+    }
+
+    &.levelGold {
+        background: #FFD700;
+    }
+
+    &.levelPlatinum {
+        background: #E5E4E2;
+    }
+
+    &.levelDiamond {
+        background: #B9F2FF;
+    }
+}
+
+.trustScore {
+    font-weight: 700;
+}
+
+.btnEdit {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    background: #C43B15;
+    color: white;
+
+    &:hover {
+        background: #a02f0f;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(196, 59, 21, 0.3);
+    }
+}
+
+.btnMessage {
+    padding: 0.5rem 1.1rem;
+    border: none;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    background: linear-gradient(135deg, #f97316, #f43f5e);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(244, 63, 94, 0.25);
+
+    &:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 12px 24px rgba(244, 63, 94, 0.35);
+    }
+}
+
+.btnFollow {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+
+    &.follow {
+        background: #C43B15;
+        color: white;
+
+        &:hover {
+            background: #a02f0f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 59, 21, 0.3);
+        }
+    }
+
+    &.following {
+        background: #e5e5e5;
+        color: #666;
+
+        &:hover {
+            background: #d4d4d4;
+            transform: translateY(-2px);
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .profileHeader {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .profileAvatar {
+        width: 100px;
+        height: 100px;
+        font-size: 40px;
+    }
+
+    .profileStats {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    .profileActions {
+        justify-content: center;
+    }
+}
+
+.levelVerified {
+    background: #0ea5e9 !important;
+}
+
+.levelTrusted {
+    background: #10b981 !important;
+}

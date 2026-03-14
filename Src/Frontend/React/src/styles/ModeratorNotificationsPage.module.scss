@@ -1,0 +1,110 @@
+.notificationsPage {
+    padding: 2rem;
+    background-color: #f9f9f9;
+    min-height: 100%;
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        color: #333;
+    }
+}
+
+.loading,
+.error,
+.noNotifications {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    padding: 3rem;
+}
+
+.error {
+    color: #d9534f;
+}
+
+.notificationList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.notificationItem {
+    display: flex;
+    align-items: flex-start;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.25rem;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    &.unread {
+        background-color: #f0f7ff;
+        border-left: 5px solid #007bff;
+        font-weight: 600;
+    }
+
+    &:hover {
+        background-color: #f5f5f5;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+}
+
+.iconWrapper {
+    flex-shrink: 0;
+    margin-right: 1.25rem;
+    font-size: 1.5rem;
+    color: #007bff;
+    width: 40px;
+    text-align: center;
+
+    .fa-flag {
+        color: #d9534f;
+    }
+    .fa-file-circle-question {
+        color: #f0ad4e;
+    }
+}
+
+.content {
+    flex-grow: 1;
+}
+
+.message {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #333;
+    margin-bottom: 0.25rem;
+
+    a {
+        color: #0056b3;
+        font-weight: 600;
+        text-decoration: none;
+        
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.time {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.unreadDot {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 10px;
+    height: 10px;
+    background-color: #007bff;
+    border-radius: 50%;
+}

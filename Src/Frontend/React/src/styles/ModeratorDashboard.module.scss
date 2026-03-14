@@ -1,0 +1,487 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        i {
+            font-size: 24px;
+            color: #C43B15;
+        }
+    }
+
+    p {
+        font-size: 16px;
+        color: #64748b;
+        margin: 0;
+    }
+}
+
+.headerControls {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+.viewToggle {
+    display: flex;
+    gap: 4px;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+}
+
+.viewToggleBtn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+
+    i {
+        font-size: 14px;
+    }
+
+    &:hover {
+        color: #1e293b;
+    }
+
+    &.active {
+        background: #ffffff;
+        color: #C43B15;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.dateFilters {
+    display: flex;
+    gap: 8px;
+}
+
+.dateFilterBtn {
+    padding: 8px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+    }
+
+    &.active {
+        background: #C43B15;
+        color: #fff;
+        border-color: #C43B15;
+    }
+}
+
+.loading,
+.error {
+    text-align: center;
+    padding: 48px;
+    font-size: 18px;
+    color: #64748b;
+}
+
+.error {
+    color: #ef4444;
+}
+
+.statsCards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.statCard {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    i {
+        font-size: 24px;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    &.redCard {
+        &::before {
+            background: #ef4444;
+        }
+        i {
+            color: #ef4444;
+        }
+    }
+
+    &.greenCard {
+        &::before {
+            background: #22c55e;
+        }
+        i {
+            color: #22c55e;
+        }
+    }
+
+    &.orangeCard {
+        &::before {
+            background: #f59e0b;
+        }
+        i {
+            color: #f59e0b;
+        }
+    }
+
+    &.grayCard {
+        &::before {
+            background: #64748b;
+        }
+        i {
+            color: #64748b;
+        }
+    }
+}
+
+.statValue {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.statLabel {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.chartsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+}
+
+.chartCard {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0 0 24px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        i {
+            font-size: 16px;
+            color: #C43B15;
+        }
+    }
+}
+
+// Line Chart
+.lineChart {
+    margin-top: 24px;
+}
+
+.lineChartLegend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.legendSquare {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.lineChartContainer {
+    position: relative;
+    height: 200px;
+    margin-bottom: 8px;
+}
+
+.lineChartSvg {
+    width: 100%;
+    height: 100%;
+}
+
+.lineChartLabels {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.lineChartLabel {
+    flex: 1;
+    text-align: center;
+}
+
+.lineChartYAxis {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 8px;
+    font-size: 11px;
+    color: #94a3b8;
+    width: 40px;
+}
+
+// Donut Chart
+.donutChart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 24px 0;
+}
+
+.donutSvg {
+    width: 200px;
+    height: 200px;
+}
+
+.donutCenter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.donutTotal {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.2;
+}
+
+.donutLabel {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+    width: 100%;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.legendColor {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+// Top Lists
+.topListsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.topListCard {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0 0 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        i {
+            font-size: 16px;
+            color: #C43B15;
+        }
+    }
+}
+
+.topList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.topListItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.rank {
+    font-weight: 700;
+    color: #C43B15;
+    min-width: 24px;
+}
+
+.username {
+    flex: 1;
+    font-weight: 500;
+}
+
+.count,
+.score {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.noData {
+    text-align: center;
+    padding: 48px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .page {
+        gap: 24px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .headerControls {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .dateFilters {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .viewToggle {
+        width: 100%;
+        
+        .viewToggleBtn {
+            flex: 1;
+            justify-content: center;
+        }
+    }
+
+    .statsCards {
+        grid-template-columns: 1fr;
+    }
+
+    .chartsContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .topListsContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .donutSvg {
+        width: 160px;
+        height: 160px;
+    }
+
+    .lineChartContainer {
+        height: 160px;
+    }
+}

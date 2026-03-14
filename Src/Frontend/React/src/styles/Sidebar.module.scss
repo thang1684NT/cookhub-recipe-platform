@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.sidebar {
+    width: 260px;
+    height: calc(100vh - 72px);
+    background-color: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: fixed;
+    left: 0;
+    top: 72px;
+    overflow-y: auto;
+    z-index: 1000;
+    transition: width 0.3s ease;
+
+    /* Converted nested selectors to proper CSS Modules syntax */
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 3px;
+
+        &:hover {
+            background: #C43B15;
+        }
+    }
+
+    &.collapsed {
+        width: 80px;
+
+        .navItem {
+            justify-content: center;
+            padding: 12px;
+            margin: 0 10px;
+            gap: 0;
+
+            span {
+                display: none;
+            }
+        }
+
+        .navSectionTitle {
+            display: none;
+        }
+
+        .menuItem span {
+            display: none;
+        }
+    }
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 260px;
+    }
+
+    .sidebar.collapsed {
+        width: 80px;
+    }
+}
+
+@media (max-width: 640px) {
+    .sidebar {
+        width: 260px;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+        width: 260px;
+    }
+}
+
+.navMenu {
+    flex: 1;
+    padding: 10px 0;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 3px;
+
+        &:hover {
+            background: #C43B15;
+        }
+    }
+}
+
+.navSection {
+    margin-bottom: 10px;
+}
+
+.navSectionTitle {
+    padding: 0 20px;
+    font-size: 12px;
+    font-weight: 500; /* Reduced from 800 to 500 for a lighter weight */
+    color: #E85D2F; /* Brighter orange color */
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 15px 0 8px 0;
+    position: relative;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: -4px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(232, 93, 47, 0.3), transparent);
+    }
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #4a4a4a; /* Darker text for better readability */
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    margin: 0 10px;
+    border-radius: 0 6px 6px 0;
+    white-space: nowrap;
+    overflow: hidden;
+
+    span {
+        transition: opacity 0.2s ease;
+    }
+
+    &:hover {
+        background-color: #FFF5F2; /* Lighter orange background on hover */
+        color: #E85D2F; /* Brighter orange text on hover */
+        border-left-color: #E85D2F;
+    }
+
+    &.active {
+        background-color: #FFF0EB; /* Slightly darker orange background for active state */
+        color: #E04B1A; /* Even brighter orange for active items */
+        border-left-color: #E04B1A;
+        font-weight: 600;
+    }
+}
+
+.navIcon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.sidebarFooter {
+    padding: 8px 20px;
+    border-top: 1px solid #e5e5e5;
+    margin-top: auto;
+}
+
+.menuItem {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: #f5f5f5;
+    }
+
+    & i {
+        width: 20px;
+        text-align: center;
+    }
+}
+
+.logoutItem {
+    color: #b91c1c;
+
+    &:hover {
+        background-color: #fef2f2;
+        color: #7f1d1d;
+    }
+}
+

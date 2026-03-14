@@ -1,0 +1,334 @@
+// VerifyEmail.module.scss
+.verifyEmailContainer {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.leftSection {
+    flex: 1;
+    background: linear-gradient(135deg, #C43B15 0%, #C43B15 100%);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+
+    .logoIcon {
+        font-size: 60px;
+        margin-bottom: 15px;
+    }
+
+    .logo {
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+    }
+
+    .verificationIllustration {
+        font-size: 80px;
+        margin: 20px 0;
+        animation: bounce 2s infinite;
+    }
+
+    h2 {
+        font-size: 28px;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+        opacity: 0.95;
+        margin-bottom: 30px;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.rightSection {
+    flex: 1;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.formHeader {
+    margin-bottom: 30px;
+
+    h1 {
+        font-size: 32px;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #7f8c8d;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}
+
+.emailDisplay {
+    background: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #2c3e50;
+    word-break: break-all;
+
+    strong {
+        color: #C43B15;
+    }
+}
+
+.alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: none;
+
+    &.show {
+        display: block;
+    }
+
+    &.alertError {
+        background-color: #fee;
+        color: #c33;
+        border: 1px solid #fcc;
+    }
+
+    &.alertSuccess {
+        background-color: #efe;
+        color: #3c3;
+        border: 1px solid #cfc;
+    }
+
+    &.alertInfo {
+        background-color: #e3f2fd;
+        color: #1976d2;
+        border: 1px solid #bbdefb;
+    }
+}
+
+.infoBox {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #e65100;
+
+    strong {
+        font-weight: 600;
+    }
+}
+
+.formGroup {
+    margin-bottom: 20px;
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #2c3e50;
+        font-weight: 500;
+        font-size: 14px;
+    }
+}
+
+.otpInputContainer {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.otpInput {
+    width: 50px;
+    height: 55px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    border: 2px solid #ecf0f1;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+
+    &:focus {
+        outline: none;
+        border-color: #C43B15;
+        box-shadow: 0 0 0 3px rgba(196, 59, 21, 0.1);
+    }
+
+    &:disabled {
+        background-color: #f5f5f5;
+        cursor: not-allowed;
+    }
+}
+
+.verifyBtn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #C43B15 0%, #C43B15 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(196, 59, 21, 0.3);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+}
+
+.resendSection {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #7f8c8d;
+
+    .resendBtn {
+        background: none;
+        border: none;
+        color: #C43B15;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: underline;
+        padding: 0;
+        font-size: 14px;
+        margin-left: 5px;
+
+        &:hover:not(:disabled) {
+            color: #CA4E2C;
+        }
+
+        &:disabled {
+            color: #bdc3c7;
+            cursor: not-allowed;
+            text-decoration: none;
+        }
+    }
+
+    .countdownText {
+        margin-top: 10px;
+
+        .countdown {
+            color: #C43B15;
+            font-weight: 600;
+        }
+    }
+}
+
+.backToLogin {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #7f8c8d;
+
+    a {
+        color: #C43B15;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .leftSection {
+        padding: 40px 30px;
+        min-height: 250px;
+
+        h2 {
+            font-size: 22px;
+        }
+
+        .verificationIllustration {
+            font-size: 60px;
+        }
+    }
+
+    .rightSection {
+        padding: 40px 30px;
+    }
+
+    .formHeader h1 {
+        font-size: 24px;
+    }
+
+    .otpInput {
+        width: 45px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        border-radius: 15px;
+    }
+
+    .leftSection {
+        .logo {
+            font-size: 36px;
+        }
+    }
+
+    .otpInput {
+        width: 40px;
+        height: 45px;
+        font-size: 18px;
+    }
+}
